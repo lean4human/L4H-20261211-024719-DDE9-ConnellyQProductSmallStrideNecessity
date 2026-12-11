@@ -24,6 +24,30 @@
           "value": "本题问普通因子数为任意正整数时，仅限制步长能否保证该算术条件是弱单峰性的必要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Both strides and unit factor lengths are included. A peak can lie at an endpoint or on a plateau. A peak after the degree in the extended sequence can be replaced by a peak at the degree in the finite sequence.",
+        "correspondence": {
+          "conclusion": "At least one ordinary length is divisible by the stride or the final length is at most one plus the sum of the floors of the ordinary lengths divided individually by the stride.",
+          "correspondence": "Finite index types implement the ordinary factors, and natural division implements each floor. Weak adjacent inequalities on the coefficient function are equivalent to the finite-sequence definition because coefficients vanish beyond the degree.",
+          "definitions": "The two finite geometric sums describe the ordinary factor and the factor evaluated at a power of the indeterminate. The polynomial coefficient function supplies the full sequence including internal zeros.",
+          "hypotheses": "The stride is two or three, the ordinary factor count and every length are positive, and the product has a weakly unimodal coefficient sequence.",
+          "reviewer": "site-review-jLF3jcXZXzxsxw6JyVORAgamo5s2BIOtsC14JKFhFYU",
+          "scope": "The source’s disjunctive premise gives separate necessity claims for small stride and small factor count. This registration fixes the complete small-stride branch with arbitrary positive factor count. The sufficiency direction has its own registration.",
+          "source_statement": "Section 5.2, page 14, of the first arXiv version states the necessity clause in the final sentence of Conjecture 5.4. Page 1 gives the geometric polynomial and weak unimodality conventions."
+        },
+        "dependencies": "The target uses Mathlib for finite operations and natural-coefficient polynomials. The cited fixed Trureturing results supply later solution evidence for the two necessity branches.",
+        "domains": "All parameters inhabit the natural numbers with explicit lower bounds. The factor family is indexed by the finite type of the prescribed size and the product has natural coefficients.",
+        "evidence": {
+          "audit_sha256": "d9628a9ed29c2f4645e28f0de3339b1ae6de7f5b5bdd52fce8c9c83b1169f892",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff5ca3db3d49a9a18b8e5fd6e837d596277df73f2e4d016d4612800bf558b299"
+        },
+        "nonvacuity": "Choosing stride two, one ordinary factor, and both lengths one gives the constant polynomial one, so there are admissible instances satisfying the unimodality premise.",
+        "preparer": "site-publication-5a618840cf4dbf546e077cac933d36ddee3d81c2",
+        "reviewer": "site-review-jLF3jcXZXzxsxw6JyVORAgamo5s2BIOtsC14JKFhFYU",
+        "source_sha256": "9f57d65b1f1157e1b5f03cb9b1d1478b5bd05e4740e532868fb2242f0d6d95f7",
+        "target_digest": "2fc07501507fbd21e1e2e9e7eca6b042af7a9de62e9106ab47757bbcd2588c76"
+      },
       "source": {
         "authors": [
           "Brendan B. Connelly",
@@ -38,7 +62,7 @@
         "revision": "5a618840cf4dbf546e077cac933d36ddee3d81c2",
         "sha256": "9f57d65b1f1157e1b5f03cb9b1d1478b5bd05e4740e532868fb2242f0d6d95f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2fc07501507fbd21e1e2e9e7eca6b042af7a9de62e9106ab47757bbcd2588c76"
     }
   }
