@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r\\in\\{2,3\\}$ and let $k\\ge 1$ be an integer. For arbitrary positive integers $a_1,\\ldots,a_k,b$, suppose that the polynomial",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (r k : ℕ) (a : Fin k → ℕ) (b : ℕ),\n    2 ≤ r → 1 ≤ k → (∀ i, 1 ≤ a i) → 1 ≤ b → r ≤ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r\\in\\{2,3\\}$ and let $k\\ge 1$ be an integer. For arbitrary positive integers $a_1,\\ldots,a_k,b$, suppose that the polynomial\n$$P(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}$$",
+      "id": "polynomial",
+      "lean_fragment": "    let p : Polynomial ℕ :=\n      (Finset.univ.prod fun i : Fin k =>\n        (Finset.range (a i)).sum fun j => (Polynomial.X : Polynomial ℕ) ^ j) *\n      ((Finset.range b).sum fun j => (Polynomial.X : Polynomial ℕ) ^ (r * j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $s$, write $[s]_q=\\sum_{j=0}^{s-1}q^j$. In particular, $[b]_{q^r}=\\sum_{j=0}^{b-1}q^{rj}$. If $P(q)=\\sum_{j=0}^D c_j q^j$ with $D=\\deg P$, weak unimodality means that some integer $M\\in\\{0,\\ldots,D\\}$ satisfies $c_0\\le\\cdots\\le c_M\\ge\\cdots\\ge c_D$. Include zero coefficients at missing powers between zero and $D$.",
+      "id": "weak-unimodality",
+      "lean_fragment": "    (∃ m : ℕ, (∀ i, i < m → p.coeff i ≤ p.coeff (i + 1)) ∧\n      ∀ i, m ≤ i → p.coeff (i + 1) ≤ p.coeff i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a weakly unimodal coefficient sequence. Must the following disjunction hold?\n$$\\bigl(\\exists i\\in\\{1,\\ldots,k\\},\\ r\\mid a_i\\bigr)\\quad\\lor\\quad b\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor.$$",
+      "id": "necessity-disjunction",
+      "lean_fragment": "    (∃ m : ℕ, (∀ i, i < m → p.coeff i ≤ p.coeff (i + 1)) ∧\n      ∀ i, m ≤ i → p.coeff (i + 1) ≤ p.coeff i) →\n      (∃ i, r ∣ a i) ∨ b ≤ 1 + Finset.univ.sum (fun i : Fin k => a i / r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a618840cf4dbf546e077cac933d36ddee3d81c2",
+  "reading": {
+    "en": {
+      "contribution": "The statement specifies the full coefficient sequence of the product and isolates the necessity claim for the two possible strides. It includes an existential divisibility alternative and an inclusive upper bound obtained by summing the individual integer quotients.",
+      "credit": "Brendan B. Connelly, Ezekiel Ito, Thomas C. Martinez, Olha Shevchenko, and Kacey Yang posed this branch in the final sentence of Conjecture 5.4. Their Propositions 5.3 and 4.5 settle the one-factor case and the two-factor case at stride two, respectively. Trureturing later supplied the formal counterexample to the stride branch and proved the separate bounded-factor branch.",
+      "motivation": "The conjecture asks whether a stride of two or three makes a divisibility or floor-sum condition necessary for weak unimodality, even when the number of ordinary factors is arbitrary.",
+      "statement": "Let $r\\in\\{2,3\\}$ and let $k\\ge 1$ be an integer. For arbitrary positive integers $a_1,\\ldots,a_k,b$, suppose that the polynomial\n$$P(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}$$\nhas a weakly unimodal coefficient sequence. Must the following disjunction hold?\n$$\\bigl(\\exists i\\in\\{1,\\ldots,k\\},\\ r\\mid a_i\\bigr)\\quad\\lor\\quad b\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor.$$",
+      "title": "Necessity at Strides Two and Three in Connelly et al.’s Conjecture 5.4"
+    },
+    "zh": {
+      "contribution": "题面明确了乘积从常数项到最高次项的完整系数序列，并写出小步长分支的必要性断言。算术条件允许某个普通长度被步长整除，也允许末因子长度达到由逐项下取整之和给出的上界。",
+      "credit": "Brendan B. Connelly、Ezekiel Ito、Thomas C. Martinez、Olha Shevchenko 与 Kacey Yang 在猜想 5.4 的末句提出此分支。他们在命题 5.3 与命题 4.5 分别解决了一个普通因子的情形和步长为二且有两个普通因子的情形。Trureturing 后来给出此步长分支的形式化反例，并证明了独立的小因子数分支。",
+      "motivation": "当普通因子个数可任意取正整数时，猜想询问步长等于二或三是否足以使整除或取整之和给出的算术条件成为弱单峰性的必要条件。",
+      "statement": "设 $r\\in\\{2,3\\}$，$k\\ge 1$ 为整数。任取正整数 $a_1,\\ldots,a_k,b$，假设多项式\n$$P(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}$$\n的系数序列弱单峰。下列析取式是否必然成立？\n$$\\bigl(\\exists i\\in\\{1,\\ldots,k\\},\\ r\\mid a_i\\bigr)\\quad\\lor\\quad b\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor.$$",
+      "title": "Connelly 等人猜想 5.4 在步长为二或三时的必要性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024719-DDE9-ConnellyQProductSmallStrideNecessity",
+  "review_scope": {
+    "boundary_cases": "Both strides and unit factor lengths are included. A peak can lie at an endpoint or on a plateau. A peak after the degree in the extended sequence can be replaced by a peak at the degree in the finite sequence.",
+    "correspondence": {
+      "conclusion": "At least one ordinary length is divisible by the stride or the final length is at most one plus the sum of the floors of the ordinary lengths divided individually by the stride.",
+      "correspondence": "Finite index types implement the ordinary factors, and natural division implements each floor. Weak adjacent inequalities on the coefficient function are equivalent to the finite-sequence definition because coefficients vanish beyond the degree.",
+      "definitions": "The two finite geometric sums describe the ordinary factor and the factor evaluated at a power of the indeterminate. The polynomial coefficient function supplies the full sequence including internal zeros.",
+      "hypotheses": "The stride is two or three, the ordinary factor count and every length are positive, and the product has a weakly unimodal coefficient sequence.",
+      "reviewer": "site-review-jLF3jcXZXzxsxw6JyVORAgamo5s2BIOtsC14JKFhFYU",
+      "scope": "The source’s disjunctive premise gives separate necessity claims for small stride and small factor count. This registration fixes the complete small-stride branch with arbitrary positive factor count. The sufficiency direction has its own registration.",
+      "source_statement": "Section 5.2, page 14, of the first arXiv version states the necessity clause in the final sentence of Conjecture 5.4. Page 1 gives the geometric polynomial and weak unimodality conventions."
+    },
+    "dependencies": "The target uses Mathlib for finite operations and natural-coefficient polynomials. The cited fixed Trureturing results supply later solution evidence for the two necessity branches.",
+    "domains": "All parameters inhabit the natural numbers with explicit lower bounds. The factor family is indexed by the finite type of the prescribed size and the product has natural coefficients.",
+    "nonvacuity": "Choosing stride two, one ordinary factor, and both lengths one gives the constant polynomial one, so there are admissible instances satisfying the unimodality premise.",
+    "preparer": "site-publication-5a618840cf4dbf546e077cac933d36ddee3d81c2",
+    "reviewer": "site-review-jLF3jcXZXzxsxw6JyVORAgamo5s2BIOtsC14JKFhFYU",
+    "source_sha256": "9f57d65b1f1157e1b5f03cb9b1d1478b5bd05e4740e532868fb2242f0d6d95f7",
+    "target_digest": "2fc07501507fbd21e1e2e9e7eca6b042af7a9de62e9106ab47757bbcd2588c76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brendan B. Connelly",
+      "Ezekiel Ito",
+      "Thomas C. Martinez",
+      "Olha Shevchenko",
+      "Kacey Yang"
+    ],
+    "locator": "Section 5.2, page 14, final sentence of Conjecture 5.4, the necessity claim when the stride is two or three.",
+    "path": "README.md",
+    "prior_credit": "The five authors posed the necessity claim in Conjecture 5.4. Proposition 5.3 settles the one-factor case and Proposition 4.5 settles the two-factor case at stride two. The cited TrureTuring counterexample settles the stride branch, and its separate theorem proves the bounded-factor branch.",
+    "revision": "5a618840cf4dbf546e077cac933d36ddee3d81c2",
+    "sha256": "9f57d65b1f1157e1b5f03cb9b1d1478b5bd05e4740e532868fb2242f0d6d95f7"
+  },
+  "source_digest": "9f57d65b1f1157e1b5f03cb9b1d1478b5bd05e4740e532868fb2242f0d6d95f7",
+  "sources": {
+    "README.md": {
+      "sha256": "9f57d65b1f1157e1b5f03cb9b1d1478b5bd05e4740e532868fb2242f0d6d95f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r k : ℕ) (a : Fin k → ℕ) (b : ℕ),\n    2 ≤ r → 1 ≤ k → (∀ i, 1 ≤ a i) → 1 ≤ b → r ≤ 3 →\n    let p : Polynomial ℕ :=\n      (Finset.univ.prod fun i : Fin k =>\n        (Finset.range (a i)).sum fun j => (Polynomial.X : Polynomial ℕ) ^ j) *\n      ((Finset.range b).sum fun j => (Polynomial.X : Polynomial ℕ) ^ (r * j))\n    (∃ m : ℕ, (∀ i, i < m → p.coeff i ≤ p.coeff (i + 1)) ∧\n      ∀ i, m ≤ i → p.coeff (i + 1) ≤ p.coeff i) →\n      (∃ i, r ∣ a i) ∨ b ≤ 1 + Finset.univ.sum (fun i : Fin k => a i / r)\n",
+    "state": "preparing",
+    "target_digest": "2fc07501507fbd21e1e2e9e7eca6b042af7a9de62e9106ab47757bbcd2588c76"
+  },
+  "target_id": "proposition"
+}
