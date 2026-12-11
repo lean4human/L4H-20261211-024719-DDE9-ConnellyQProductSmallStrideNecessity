@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both stride endpoints are admitted. One ordinary factor and unit lengths are admitted because every lower bound on counts and lengths is inclusive.",
+      "clause": "parameters",
+      "conclusion": "For each admissible tuple, the necessity implication asks for the stated arithmetic disjunction whenever the product has weakly unimodal coefficients.",
+      "definitions": "Lean uses natural numbers and indexes the family by Fin k. Its zero-based enumeration corresponds to the paper’s one-based indices in order.",
+      "dependencies": "Fin is supplied by the Lean environment. The domain and the restrictions are explicit in the frozen declaration under its Mathlib import.",
+      "hypotheses": "The lower bound on the stride and the upper bound of three select exactly two and three. The ordinary factor count and every factor length have lower bound one.",
+      "nonvacuity": "The domain includes stride two with one ordinary factor and both lengths one. Its product is the constant polynomial one and satisfies the unimodality premise.",
+      "quantifiers": "The statement ranges universally over the stride, the ordinary factor count, every family of ordinary lengths, and the length of the strided factor.",
+      "scope_and_credit": "The final sentence of Conjecture 5.4 contains the stride alternative. The bounded-factor alternative has its own question under the same five proposers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unit ordinary length or unit last length gives the constant factor one. Missing powers represent coefficients equal to zero in the same polynomial.",
+      "clause": "polynomial",
+      "conclusion": "The resulting natural-coefficient polynomial is exactly the one tested for weak unimodality in the premise of the necessity assertion.",
+      "definitions": "Every ordinary length gives the geometric sum starting at exponent zero. The last geometric sum multiplies each exponent by the stride.",
+      "dependencies": "Mathlib provides natural-coefficient polynomials, monomials expressed as powers of the indeterminate, and the finite sums and product used by the target.",
+      "hypotheses": "All factor lengths are positive, so each sum contains its constant term. The stride and ordinary factor count satisfy the same bounds as in the opening sentence.",
+      "nonvacuity": "Each factor has constant coefficient one and nonnegative coefficients, so the product is nonzero and the finite coefficient sequence has a defined degree.",
+      "quantifiers": "The product uses every ordinary factor once, with one common stride in the separate last factor. The polynomial is determined by each quantified tuple.",
+      "scope_and_credit": "The geometric sum comes from page 1 and the product from Conjecture 5.4 on page 14 of the five authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first or last index can serve as the peak, and repeated maximal coefficients are allowed. For degree zero, the sole finite coefficient serves as the peak.",
+      "clause": "weak-unimodality",
+      "conclusion": "A peak within the degree remains valid after adjoining the zero tail. If a Lean peak lies beyond the degree, the finite coefficients are nondecreasing and the degree itself is a finite peak.",
+      "definitions": "The adjacent inequalities are weak in both directions. Coefficients at every index are read from the polynomial, including zero coefficients at missing degrees.",
+      "dependencies": "The only coefficient operation is Mathlib’s Polynomial.coeff. Zero coefficients beyond the degree justify the correspondence with the finite definition.",
+      "hypotheses": "The product has nonnegative coefficients and is nonzero. All coefficients beyond its degree vanish, so the finite sequence can be extended by zeros.",
+      "nonvacuity": "The admissible constant polynomial one satisfies the coefficient inequalities with its peak at zero, giving a concrete instance of the premise.",
+      "quantifiers": "The finite presentation existentially selects a peak between zero and the degree. Lean selects a natural peak and checks adjacent pairs on each side.",
+      "scope_and_credit": "Page 1 of the paper defines unimodality by weak inequalities. In the final sentence of Conjecture 5.4, this property is the premise of necessity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the floor bound is included. A divisible length is sufficient for the first disjunct regardless of the bound, and lengths below the stride contribute zero to the sum.",
+      "clause": "necessity-disjunction",
+      "conclusion": "The conclusion is the inclusive disjunction between divisibility of at least one ordinary length and the inclusive upper bound on the length of the last factor.",
+      "definitions": "Lean natural divisibility gives the stated divisibility predicate. Under the positive stride assumption, each natural quotient equals the corresponding floor.",
+      "dependencies": "The statement uses natural division, natural divisibility, and finite sums from Mathlib. The cited formal counterexample is independent evidence about the proposition.",
+      "hypotheses": "The arithmetic conclusion is required for every admitted tuple whose product satisfies weak unimodality. Positivity and the stride bound are inherited from the opening assumptions.",
+      "nonvacuity": "For a final factor of length one, the floor bound holds because every floor is nonnegative. The registered counterexample has a valid unimodal product for which both disjuncts fail.",
+      "quantifiers": "The first alternative has an existential witness among the ordinary factors. The second sums a separate floor for every ordinary length.",
+      "scope_and_credit": "The arithmetic alternatives are stated in Conjecture 5.4 and the existential reading is corroborated by Corollary 4.3. The later Trureturing counterexample is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff5ca3db3d49a9a18b8e5fd6e837d596277df73f2e4d016d4612800bf558b299",
+  "repository": "lean4human/L4H-20261211-024719-DDE9-ConnellyQProductSmallStrideNecessity",
+  "reviewer_operation": "site-review-jLF3jcXZXzxsxw6JyVORAgamo5s2BIOtsC14JKFhFYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper explicitly states necessity under a disjunction between a bound on the ordinary factor count and a bound on the stride. Each alternative implies the disjunctive premise and the two resulting implications recover the original necessity assertion by cases. The frozen manuscript registers the whole stride alternative with unrestricted positive factor count, the original factor domains, the same polynomial and weak coefficient condition, and the complete arithmetic disjunction. Page 1 and Corollary 4.3 on page 10 confirm the definitions and the existential reading of divisibility. Propositions 5.3 and 4.5 cover special cases. The paper’s unrestricted counterexample has stride and ordinary factor count both four. The later fixed Trureturing refutation uses stride three, six ordinary lengths equal to two and final length two, and applies to the frozen statement.",
+  "source_digest": "9f57d65b1f1157e1b5f03cb9b1d1478b5bd05e4740e532868fb2242f0d6d95f7",
+  "target_id": "proposition"
+}
